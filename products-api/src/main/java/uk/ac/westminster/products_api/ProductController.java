@@ -12,12 +12,12 @@ public class ProductController {
     @Autowired
     private ProductService productService;
     @GetMapping("/products/{id}")
-    public Products getProductById(@PathVariable Long id) {
+    public Product getProductById(@PathVariable Long id) {
         return productService.getProductById(id).orElse(null);
     }
 
     @PostMapping("/products")
-    public Products addProduct(@RequestBody Products product) {
+    public Product addProduct(@RequestBody Product product) {
         return productService.addProduct(product);
     }
     @DeleteMapping("/products/{id}")
@@ -25,7 +25,11 @@ public class ProductController {
         productService.deleteProduct(id);
     }
     @GetMapping("/products/search")
-    public List<Products> search(@RequestParam String name) {
+    public List<Product> search(@RequestParam String name) {
         return productService.findByName(name);
+    }
+    @GetMapping("/products/summaries")
+    public List<String> getSummaries() {
+        return productService.getAllSummaries();
     }
 }

@@ -7,18 +7,18 @@ import java.util.Optional;
 
 @Service
 public class ProductService {
-    private List<Products> products = new ArrayList<>();
+    private List<Product> products = new ArrayList<>();
     private Long nextId = 1L;
-    public List<Products> getAllProducts() {
+    public List<Product> getAllProducts() {
         return products;
     }
-    public Products addProduct(Products product) {
+    public Product addProduct(Product product) {
         product.setId(nextId++); // use the value, then add one
         products.add(product);
         return product;
 
     }
-    public Optional<Products> getProductById(Long id) {
+    public Optional<Product> getProductById(Long id) {
         return products.stream()
                 .filter(p -> p.getId().equals(id))
                 .findFirst();
@@ -27,11 +27,17 @@ public class ProductService {
     public void deleteProduct(Long id) {
         products.removeIf(p -> p.getId().equals(id));
     }
-    public List<Products> findByName(String name) {
+    public List<Product> findByName(String name) {
         return products.stream()
                 .filter(p -> p.getName().contains(name))
                 .toList();
     }
 
-
+    public List<String> getAllSummaries() {
+        List<String> summaries = new ArrayList<>();
+        for (Product p : products) {
+            summaries.add(p.getSummary());
+        }
+        return summaries;
+    }
 }
