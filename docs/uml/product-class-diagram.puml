@@ -1,0 +1,19 @@
+@startuml
+abstract class Product
+class DigitalProduct
+interface Discountable
+interface ProductRepository
+class InMemoryProductRepository
+class ProductService
+class ProductController
+' inheritance: solid line, hollow triangle
+Product <|-- DigitalProduct
+' realisation: dashed line, hollow triangle
+Discountable <|.. DigitalProduct
+ProductRepository <|.. InMemoryProductRepository
+' association: a field of that type
+ProductController --> ProductService
+ProductService --> ProductRepository
+' dependency: uses or throws, no field
+ProductService ..> ProductNotFoundException : throws
+@enduml
